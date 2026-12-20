@@ -1,0 +1,24 @@
+[package]
+name = "pulsevc"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Low-latency Rust Telegram voice and video chat streaming engine built on NTgCalls and Ferogram with zero-ffmpeg WebM/Opus demuxing and parallel Range pre-buffering."
+repository = "https://github.com/SUDEEPBOTS/pulsevc"
+keywords = ["telegram", "webrtc", "voice-chat", "ntgcalls", "opus"]
+categories = ["multimedia::audio", "multimedia::video", "asynchronous", "network-programming"]
+
+[dependencies]
+anyhow = "1"
+bytes = "1"
+dashmap = "6"
+ferogram = "0.6"
+futures = "0.3"
+ntgcalls = "=4.0.0-beta07"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+tokio = { version = "1.43", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-util = "0.7"
+tracing = "0.1"
+
+[dev-dependencies]
+axum = "0.8"
